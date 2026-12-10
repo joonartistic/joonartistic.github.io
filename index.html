@@ -233,8 +233,8 @@
     .colophon { grid-template-columns: 1fr 1fr; padding: 56px 24px; gap: 28px; }
     .about { padding: 100px 24px 120px; }
     .pullquote { padding: 0 24px; margin: 80px auto 56px; }
-    .series-tabs .inner { padding: 0 24px; gap: 20px; }
-    .series-tabs button { letter-spacing: 0.14em; font-size: 11px; }
+    .series-tabs .inner { padding: 6px 24px 4px; gap: 0 20px; flex-wrap: wrap; overflow: visible; }
+    .series-tabs button { letter-spacing: 0.14em; font-size: 11px; padding: 10px 0 8px; }
   }
 </style>
 </head>
@@ -431,6 +431,10 @@
     ]},
     { title:'Stained King on the Singaporean Street', meta:'Acrylic marker on paper, 17.3 × 24.5 cm', year:2026, frames:[{src:'images/Stained Descendant.jpg'}]},
     { title:'Stained Brink', meta:'Pen and brush pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Stained Brink.jpg'}]},
+    { title:'Sunbather', meta:'Brush pen and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Sunbather.jpg'}]},
+    { title:'Joyride', meta:'Acrylic marker, brush pen and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Joyride.jpg'}]},
+    { title:'No Contest', meta:'Pen and brush pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/No Contest.jpg'}]},
+    { title:'Memory of Ayutthaya', meta:'Acrylic marker and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Memory of Ayutthaya.jpg'}]},
     { title:'Chasing Its Own Tail', meta:'Calligraphy ink on canvas, 20 × 30 cm', year:2026, frames:[{src:'images/Chasing Its Own Tail.jpg'}]},
     { title:'Knot', meta:'Ink on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Knot.jpg'}]},
     { title:'Nest', meta:'Ink and brush pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Nest.jpg'}]},
@@ -588,13 +592,19 @@
     const randonneeGrid = randonneeGridOrder.map(t => ceramics.find(w => w.title === t)).filter(Boolean);
 
     // Gyeol series: large-brush works
-    const gyeolFeature = ['Chasing Its Own Tail','Knot','Nest','Switchback'];
-    const gyeolGridOrder = ['Rustle','Unarmed','Seasoned','Breakout'];
+    const gyeolFeature = ['Switchback','Chasing Its Own Tail','Nest'];
+    const gyeolGridOrder = ['Knot','Rustle','Unarmed','Seasoned','Breakout'];
     const gyeolPlates = gyeolFeature.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
     const gyeolGrid = gyeolGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
 
+    // Brick and Mortar series
+    const brickFeature = ['Sunbather','Joyride'];
+    const brickGridOrder = ['No Contest','Memory of Ayutthaya'];
+    const brickPlates = brickFeature.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
+    const brickGrid = brickGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
+
     // Series tabs (each series also has its own link, e.g. #gyeol)
-    const TABS = [['stained','Stained'],['randonnee','Randonnée'],['gyeol','Gyeol'],['singles','Singles']];
+    const TABS = [['stained','Stained'],['randonnee','Randonnée'],['gyeol','Gyeol'],['brick','Brick and Mortar'],['singles','Singles']];
     const readTab = () => { const h = (window.location.hash || '').slice(1).toLowerCase(); return TABS.some(t => t[0] === h) ? h : 'stained'; };
     const [tab, setTab] = useState(readTab);
     const tabsAnchor = useRef(null);
@@ -683,10 +693,24 @@
           {gyeolGrid.map((w, i) => <DrawItem key={w.title} work={w} acc={String(i+1).padStart(2,'0')} />)}
         </div>
         </>}
+        {tab === 'brick' && <>
+        <div className="room-head">
+          <div className="roman">Room <b>IV</b></div>
+          <div>
+            <h2>Brick and Mortar</h2>
+            <p>In the ruins of Ayutthaya, the plaster has worn away and the brick beneath shows each building's history. Scientists describe the outer layer of human skin in the same terms: bricks held together by mortar. In these drawings, the brick shows through the body.</p>
+          </div>
+        </div>
+        <div className="rule" />
+        {brickPlates.map((w) => <Plate key={w.title} work={w} size="feature" />)}
+        <div className="draw-grid" style={{paddingTop: 80}}>
+          {brickGrid.map((w, i) => <DrawItem key={w.title} work={w} acc={String(i+1).padStart(2,'0')} />)}
+        </div>
+        </>}
         {tab === 'singles' && <>
         <div className="singles-head">
           <h3>Singles</h3>
-          <p>Work outside the three series.</p>
+          <p>Work outside the four series.</p>
         </div>
         <div className="draw-grid">
           {singlesPinned.map((w, i) => <DrawItem key={w.title} work={w} acc={String(i+1).padStart(2,'0')} />)}
