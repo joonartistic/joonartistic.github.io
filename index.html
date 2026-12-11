@@ -365,6 +365,7 @@
     { kind:'drawing', title:'Pose', meta:'Pen drawing, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/20260602_142844.jpg'}]},
     { kind:'drawing', title:'Bull Trap', meta:'Pen drawing, 9.5 × 13.0 cm', year:2026, frames:[{src:'images/bull trap.jpg'}]},
   { kind:'drawing', title:'Bull', meta:'Acrylic marker and pen on paper, 9.5 × 13.0 cm', year:2026, frames:[{src:'images/Bull 1.jpg'},{src:'images/Bull 2.jpg'}]},
+  { kind:'drawing', title:'Meanwhile', meta:'Acrylic on paper, 29.7 × 42.0 cm', year:2026, frames:[{src:'images/Meanwhile.jpg'}]},
   { kind:'drawing', title:'Under Review', meta:'Pen and acrylic marker on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Under Review.jpg'}]},
   { kind:'drawing', title:'Rush Hour', meta:'Acrylic marker on paper, 9.5 × 13.0 cm', year:2026, frames:[{src:'images/Rush hour.jpg'}]},
   ];
@@ -433,6 +434,7 @@
     { title:'Stained Brink', meta:'Pen and brush pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Stained Brink.jpg'}]},
     { title:'Sunbather', meta:'Brush pen and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Sunbather.jpg'}]},
     { title:'Fight or Flight', meta:'Brush pen, pen and acrylic marker on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Fight or Flight.jpg'}]},
+    { title:'Adonis', meta:'Acrylic on paper, 29.7 × 42.0 cm', year:2026, frames:[{src:'images/Adonis.jpg'}]},
     { title:'Joyride', meta:'Acrylic marker, brush pen and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Joyride.jpg'}]},
     { title:'No Contest', meta:'Pen and brush pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/No Contest.jpg'}]},
     { title:'Memory of Ayutthaya', meta:'Acrylic marker and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Memory of Ayutthaya.jpg'}]},
@@ -542,6 +544,7 @@
     { title: "Fishermen", note: "This artwork creatively captures fishermen resting or sharing everyday moments in a quiet Mediterranean village using unique geometric lines and planes. The light blue stripe patterns evoke the refreshing spirit of the Mediterranean Sea, while warm beige tones and fluid brown outlines harmonize to convey a peaceful and relaxed snapshot of a fisherman's life." },
     { title: "Pose", note: "Inspired by the striking and confident silhouette of a tree spotted at a botanical garden, this artwork captures nature posing like a model on a fashion week runway. Dynamic diagonal branches, a subtle yellow aura, and textured green foliage combine to highlight the stylish, elegant, and fashionable energy inherent in the natural world." },
     { title: "Bull Trap", note: "This artwork explores the dual concept of a 'Bull Trap', capturing both the physical moment a charging bull suddenly shifts direction and the financial term describing a false market rebound that leads to a decline. The dynamic angle of the bull, the dense hatching of brown pen lines, and the sharp white vertical gap across its torso visually emphasize a sudden pivot and unexpected shift in momentum." },
+    { title: "Meanwhile", note: "Something large is burning. A man lies nearby and points his light at the empty sky." },
     { title: "Under Review", note: "The referee walks over to check his own call. Everyone is watching, and a single decision could change the fate of the match. The pressure must be immense." },
     { title: "Stained Shootout", note: "A cowboy duel with cameras instead of guns, and a zebra instead of a horse. The drawing plays on the two meanings of \"shoot.\"" },
     { title: "Stained Brink", note: "We live in a connected world. A crisis in one country can affect people in many others. Our economies depend on shared energy resources, trade, and global systems. War and conflict also extend far beyond national borders. We may have different interests, but we are all in the same boat." },
@@ -599,7 +602,7 @@
     const gyeolGrid = gyeolGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
 
     // Brick and Mortar series
-    const brickFeature = ['Sunbather','Fight or Flight','Joyride'];
+    const brickFeature = ['Sunbather','Fight or Flight','Joyride','Adonis'];
     const brickGridOrder = ['No Contest','Memory of Ayutthaya'];
     const brickPlates = brickFeature.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
     const brickGrid = brickGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
@@ -631,7 +634,7 @@
     const singleCeramics = ceramics.filter(w => !randonneeAll.has(w.title));
     const singleDrawings = drawings.filter(w => !stainedAll.has(w.title));
     const singlesAll = [...singleCeramics, ...singleDrawings];
-    const singlesPinnedOrder = ['On Watch', 'Under Review', 'Dog Somm', 'Lure (Sirens)', 'Oasis in a Wadi', 'Valley of Whales'];
+    const singlesPinnedOrder = ['On Watch', 'Meanwhile', 'Under Review', 'Dog Somm', 'Lure (Sirens)', 'Oasis in a Wadi', 'Valley of Whales'];
     const singlesPinned = singlesPinnedOrder.map(t => singlesAll.find(w => w.title === t)).filter(Boolean);
     const singlesRest = singlesAll.filter(w => !singlesPinnedOrder.includes(w.title));
 
