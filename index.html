@@ -582,9 +582,17 @@
   function App() {
     const [page, setPage] = useState(() => (/^#(about|cv)$/.test(window.location.hash) ? 'about' : 'works'));
     useEffect(() => {
-      if (window.location.hash === '#cv') {
-        setTimeout(() => { const el = document.getElementById('cv'); if (el) el.scrollIntoView(); }, 300);
-      }
+      const fromHash = () => {
+        const h = window.location.hash;
+        if (h === '#about' || h === '#cv') {
+          setPage('about');
+          if (h === '#cv') setTimeout(() => { const el = document.getElementById('cv'); if (el) el.scrollIntoView(); }, 300);
+          else window.scrollTo(0, 0);
+        }
+      };
+      fromHash();
+      window.addEventListener('hashchange', fromHash);
+      return () => window.removeEventListener('hashchange', fromHash);
     }, []);
     const [scrolled, setScrolled] = useState(false);
     useEffect(() => {
