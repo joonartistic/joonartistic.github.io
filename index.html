@@ -586,7 +586,7 @@
         const h = window.location.hash;
         if (h === '#about' || h === '#cv') {
           setPage('about');
-          if (h === '#cv') setTimeout(() => { const el = document.getElementById('cv'); if (el) el.scrollIntoView(); }, 300);
+          if (h === '#cv') setTimeout(() => { const el = document.getElementById('cv'); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 120); }, 300);
           else window.scrollTo(0, 0);
         }
       };
@@ -701,7 +701,7 @@
           <div className="roman">Room <b>I</b></div>
           <div>
             <h2>Stained</h2>
-            <p>The series began with a shirt bleached by accident, and the stain turned out to be the most interesting thing about it. Its pattern recalled the lead lines of the stained-glass windows I had seen in a cathedral in Europe. We leave marks on the things we own, on the people who remember us, on the ground itself, and most of them are not chosen. These drawings work the same way. <button className="more-link" onClick={onAbout}>Read more in About</button></p>
+            <p>The series began with a shirt bleached by accident, and the stain turned out to be the most interesting thing about it. Its pattern recalled the lead lines of the stained-glass windows I had seen at Sainte-Chapelle in Paris. We leave marks on the things we own, on the people who remember us, on the ground itself, and most of them are not chosen. These drawings work the same way. <button className="more-link" onClick={onAbout}>Read more in About</button></p>
           </div>
         </div>
         <div className="rule" />
@@ -882,30 +882,43 @@
       <div className="about">
         <div className="head">Statement</div>
         <h2>at the <em>boundary</em> of clay &amp; paper.</h2>
-        <p>My work begins with personal experience. The quality of light in a forest, a landscape encountered while traveling, the discomfort of a dental procedure, the textures of everyday life find their way onto clay and paper.</p>
+        <p>My work begins with personal experience. The quality of light in a forest, a landscape encountered while travelling, or the discomfort of a dental procedure can all find their way onto clay and paper.</p>
+        <div className="about-block">
+          <div className="about-label">Brick and Mortar &nbsp;·&nbsp; 2026 to present</div>
+          <p>The series began in Ayutthaya, Thailand, with a reclining Buddha. Its plaster had worn away in places, revealing the brick beneath. Weathered by time, the surface seemed to expose something usually hidden. I found this exposed state more compelling than the smooth surface it once had.</p>
+          <p>The outer layer of human skin is sometimes compared to a wall, with cells arranged like bricks and held together by a mortar-like substance. In these drawings, the skin becomes a wall of bricks. Where the bricks emerge, the boundary between the body's surface and its underlying structure begins to blur.</p>
+        </div>
+        <div className="about-block">
+          <div className="about-label">Gyeol &nbsp;·&nbsp; 2026 to present</div>
+          <p>In Korean, gyeol (결) refers to the grain or flow found in things such as wood, water and even breath. Working with a large brush, I make each stroke into a path that breaks and continues.</p>
+        </div>
         <div className="about-block">
           <div className="about-label">Stained &nbsp;·&nbsp; 2026 to present</div>
-          <p>The series began with a shirt. Travelling abroad and unable to read the label on the detergent, I bleached it by accident. The colour lifted in patches and left a pattern I could not have designed. It reminded me of the lead lines in the stained-glass windows of a cathedral I had visited in Europe. I kept the shirt and still wear it, because the stain turned out to be the most interesting thing about it. Every time I put it on I am back in that laundry room, in a country whose language I could not read.</p>
-          <p>That is what a stain does. It holds a moment in place without asking permission. We leave marks on the things we own, on the people who remember us, on the ground itself, and most of them are not chosen. They are simply what accumulates from having been somewhere. A life is legible mostly through what it stained.</p>
-          <p>The drawings work the same way. Each figure is built from small marks that settle into the paper, and what emerges is closer to a residue than a portrait: an afternoon on a couch, the moment before a dive, someone waiting for wine to be poured. Nothing here is monumental. It is all just what was left behind.</p>
-          <p>The visual language comes from two places. Sainte-Chapelle in Paris, where light is broken into hundreds of small cells before it reaches the floor, which became the stippling. And yeobaek, the Korean principle that unmarked space carries as much weight as what is drawn, which is why the figures sit in almost nothing.</p>
-          <p>The faces are covered rather than erased, closer to putting a cloth over something than removing it. I think we all do this, not to deceive but because relationships need it. Without some layer between us we would say things that hurt, and most relationships would not survive it. And the body is more honest than the face. A posture, the angle of a shoulder, where the weight sits, these give more away than an expression or a sentence.</p>
+          <p>The series began with a shirt. Travelling abroad and unable to read the label on the detergent, I bleached it by accident. The colour lifted in patches and left a pattern I could not have designed. It reminded me of the lead lines in the stained-glass windows of Sainte-Chapelle in Paris, which I had visited earlier. I kept the shirt and still wear it, because the stain turned out to be the most interesting thing about it. Every time I put it on, I am back in that laundry room, in a country whose language I could not read.</p>
+          <p>That is what a stain does. It holds a moment in place without asking permission. We leave marks on the things we own, on the people who remember us, and on the ground itself. Most of these marks are not chosen. They are simply what accumulates from having been somewhere.</p>
+          <p>The drawings work in much the same way. Each figure is built from small marks that settle into the paper. What emerges is closer to a residue than a portrait: an afternoon on a couch, the moment before a dive, someone waiting for wine to be poured. Nothing here is monumental. It is simply what was left behind.</p>
+          <p>The visual language comes from two places. At Sainte-Chapelle, light is broken into hundreds of small cells before it reaches the floor, and this inspired the stippling. The other is yeobaek, the Korean principle that unmarked space carries as much weight as what is drawn. This is why the figures sit in almost nothing.</p>
+          <p>The faces are left empty. In some earlier drawings, they were pressed into soft, shapeless forms, like dough or melting ice cream. I am interested in what remains visible when the face is withheld. A posture, the angle of a shoulder, or the way someone carries their weight can reveal more than an expression or a sentence. The body often gives away what the face does not.</p>
         </div>
         <div className="about-block">
           <div className="about-label">Randonnée &nbsp;·&nbsp; 2025 to present</div>
-          <p>In French, randonnée means a walk that returns to where it began. In Korean there is a saying that we come from earth and return to earth, and clay makes that literal. The material is dug from the ground, held in the hand for a while, and eventually breaks back down into it.</p>
-          <p>The pieces come from experiences that stayed with me after they ended. Some are places: a narrow garden in New York, a curve of light in Córdoba, leaves on the surface of a lake in Slovenia. Others are smaller than that, a night, a conversation, a feeling I could not name at the time. What they share is that they kept surfacing long after I had left them behind.</p>
-          <p>Clay holds memory differently than paper does. The form arrives slowly, through the hand, and what surfaces is rarely what I set out to make.</p>
+          <p>In French, randonnée means a hike or a long walk. I chose the word because I think of these journeys as experiences that continue to return to me. There is an old idea that we come from the earth and return to it, and clay makes that idea tangible. The material is dug from the ground, held in the hand for a while, and eventually breaks down and returns to it.</p>
+          <p>The pieces come from experiences that stayed with me after they ended. Some are places: a narrow garden in New York, a curve of light in Córdoba, leaves on the surface of a lake in Slovenia. Others are smaller: a night, a conversation, a feeling I could not name at the time. What they share is that they kept surfacing long after I had left them behind.</p>
+          <p>Clay holds memory differently from paper. The form arrives slowly, through the hand, and what surfaces is rarely what I set out to make.</p>
         </div>
         <div className="about-block" id="cv">
           <div className="about-label">Curriculum Vitae</div>
+          <div className="about-label" style={{marginTop: 8, marginBottom: 6, color: 'var(--ink)'}}>Series</div>
           <div className="cv-row"><span className="y">2026–</span><span>Brick and Mortar. Drawings and paintings in which bricks show through the skin</span></div>
           <div className="cv-row"><span className="y">2026–</span><span>Gyeol. Large-brush works in ink on paper</span></div>
           <div className="cv-row"><span className="y">2026–</span><span>Stained. Works on paper. Faceless figures built from heavy black contours and stippled colour</span></div>
           <div className="cv-row"><span className="y">2025–</span><span>Randonnée. Hand-built ceramics drawn from specific places, Singapore / Seoul</span></div>
+          <div className="about-label" style={{marginTop: 40, marginBottom: 6, color: 'var(--ink)'}}>Practice</div>
           <div className="cv-row"><span className="y">2023–2025</span><span>Small canvases, painted wine bottles and works with red wine, New York</span></div>
           <div className="cv-row"><span className="y">2018–</span><span>Works on paper. Self-taught across all media</span></div>
+          <div className="about-label" style={{marginTop: 40, marginBottom: 6, color: 'var(--ink)'}}>Experience</div>
           <div className="cv-row"><span className="y">2019–2025</span><span>Wine industry, New York. Retail, brand representation, and organizing and leading tastings</span></div>
+          <div className="about-label" style={{marginTop: 40, marginBottom: 6, color: 'var(--ink)'}}>Education</div>
           <div className="cv-row"><span className="y">2016</span><span>MSc Organizational Psychology, Erasmus University Rotterdam, Netherlands</span></div>
           <div className="cv-row"><span className="y">2014</span><span>BA Psychology, Catholic University of Korea, Seoul</span></div>
         </div>
