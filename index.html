@@ -580,7 +580,12 @@
   ];
 
   function App() {
-    const [page, setPage] = useState('works');
+    const [page, setPage] = useState(() => (/^#(about|cv)$/.test(window.location.hash) ? 'about' : 'works'));
+    useEffect(() => {
+      if (window.location.hash === '#cv') {
+        setTimeout(() => { const el = document.getElementById('cv'); if (el) el.scrollIntoView(); }, 300);
+      }
+    }, []);
     const [scrolled, setScrolled] = useState(false);
     useEffect(() => {
       const onScroll = () => setScrolled(window.scrollY > 8);
@@ -884,7 +889,7 @@
           <p>The pieces come from experiences that stayed with me after they ended. Some are places: a narrow garden in New York, a curve of light in Córdoba, leaves on the surface of a lake in Slovenia. Others are smaller than that, a night, a conversation, a feeling I could not name at the time. What they share is that they kept surfacing long after I had left them behind.</p>
           <p>Clay holds memory differently than paper does. The form arrives slowly, through the hand, and what surfaces is rarely what I set out to make.</p>
         </div>
-        <div className="about-block">
+        <div className="about-block" id="cv">
           <div className="about-label">Curriculum Vitae</div>
           <div className="cv-row"><span className="y">2026–</span><span>Brick and Mortar. Drawings and paintings in which bricks show through the skin</span></div>
           <div className="cv-row"><span className="y">2026–</span><span>Gyeol. Large-brush works in ink on paper</span></div>
