@@ -457,6 +457,8 @@
     { title:'Adonis', meta:'Acrylic on paper, 29.7 × 42.0 cm', year:2026, frames:[{src:'images/Adonis.jpg'}]},
     { title:'Hitting the Wall', meta:'Acrylic marker, brush pen and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Hitting the Wall.jpg'}]},
     { title:'Bond', meta:'Acrylic on canvas, 20 × 20 cm', year:2026, frames:[{src:'images/Bond.jpg'}]},
+    { title:'Crest', meta:'Acrylic paint and brush pen on canvas, 20 × 30 cm', year:2026, frames:[{src:'images/Crest.jpg'}]},
+    { title:'Flamingo', meta:'Acrylic paint, acrylic marker and brush pen on paper, 14.8 × 21.0 cm', year:2026, frames:[{src:'images/Flamingo.jpg'},{src:'images/Flamingo 2.jpg'}]},
     { title:'Embrace', meta:'Acrylic paint and brush pen on paper, 29.7 × 42.0 cm', year:2026, frames:[{src:'images/Embrace.jpg'}]},
     { title:'Joyride', meta:'Acrylic marker, brush pen and pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Joyride.jpg'}]},
     { title:'No Contest', meta:'Pen and brush pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/No Contest.jpg'}]},
@@ -608,7 +610,7 @@
           <div className="mark">Joon Park <span>· Virtual Studio</span></div>
           <div className="nav-center">Selected Works · Vol. I</div>
           <div className="nav-links">
-            <button className={page === 'works' ? 'on' : ''} onClick={() => setPage('works')}>Works</button>
+            <button className={page === 'works' ? 'on' : ''} onClick={() => { if (/^#(about|cv)$/.test(window.location.hash) && window.history && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.search); setPage('works'); }}>Works</button>
             <button className={page === 'about' ? 'on' : ''} onClick={() => setPage('about')}>About</button>
           </div>
         </nav>
@@ -643,7 +645,7 @@
     const gyeolGrid = gyeolGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
 
     // Brick and Mortar series
-    const brickFeature = ['Adonis','Hitting the Wall','Joyride','Bond','Embrace','Sunbather','Fight or Flight'];
+    const brickFeature = ['Adonis','Hitting the Wall','Joyride','Bond','Embrace','Crest','Flamingo','Sunbather','Fight or Flight'];
     const brickGridOrder = ['No Contest','Memory of Ayutthaya'];
     const brickPlates = brickFeature.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
     const brickGrid = brickGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
