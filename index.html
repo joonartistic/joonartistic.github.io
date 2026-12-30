@@ -639,14 +639,14 @@
     const randonneeGrid = randonneeGridOrder.map(t => ceramics.find(w => w.title === t)).filter(Boolean);
 
     // Gyeol series: large-brush works
-    const gyeolFeature = ['Switchback','Interchange','Chasing Its Own Tail','Nest'];
-    const gyeolGridOrder = ['Knot','Rustle','Unarmed','Seasoned','Breakout'];
+    const gyeolFeature = ['Switchback','Chasing Its Own Tail','Nest'];
+    const gyeolGridOrder = ['Interchange','Knot','Rustle','Unarmed','Seasoned','Breakout'];
     const gyeolPlates = gyeolFeature.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
     const gyeolGrid = gyeolGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
 
     // Brick and Mortar series
-    const brickFeature = ['Adonis','Hitting the Wall','Joyride','Bond','Embrace','Crest','Flamingo','Sunbather','Fight or Flight'];
-    const brickGridOrder = ['No Contest','Memory of Ayutthaya'];
+    const brickFeature = ['Adonis','Bond','Embrace','Crest','Flamingo','Sunbather','Hitting the Wall'];
+    const brickGridOrder = ['Joyride','Fight or Flight','No Contest','Memory of Ayutthaya'];
     const brickPlates = brickFeature.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
     const brickGrid = brickGridOrder.map(t => LARGE_DRAWINGS.find(w => w.title === t)).filter(Boolean);
 
