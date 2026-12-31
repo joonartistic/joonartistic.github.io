@@ -186,6 +186,12 @@
   .singles-head h3 { font-family: var(--serif); font-style: italic; font-size: 26px; font-weight: 400; margin: 0 0 8px; }
   .singles-head p { font-size: 13px; color: var(--muted); margin: 0; }
   .singles-head + .draw-grid { padding-top: 56px; }
+  .singles-jump { margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+  .singles-jump button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .singles-sub { max-width: 1400px; margin: 0 auto; padding: 72px 56px 40px; }
+  .singles-head + .singles-sub { padding-top: 56px; }
+  .draw-grid + .singles-sub { margin-top: 120px; border-top: 1px solid var(--rule); }
+  .singles-sub h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; margin: 0; color: var(--ink); }
   .colophon { margin-top: 200px; padding: 80px 56px; border-top: 1px solid var(--ink); max-width: 1400px; margin-left: auto; margin-right: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; font-family: var(--mono); font-size: 11px; line-height: 1.7; color: var(--muted); }
   .colophon h4 { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; font-weight: 500; }
   .colophon a { text-decoration: underline; text-underline-offset: 3px; }
@@ -230,6 +236,7 @@
     .series { padding: 0 24px; margin: 80px auto; }
     .series-strip { grid-template-columns: repeat(2, 1fr); }
     .draw-grid { grid-template-columns: 1fr 1fr; padding: 0 24px; gap: 56px 24px; }
+    .singles-sub { padding-left: 24px; padding-right: 24px; }
     .colophon { grid-template-columns: 1fr 1fr; padding: 56px 24px; gap: 28px; }
     .about { padding: 100px 24px 120px; }
     .pullquote { padding: 0 24px; margin: 80px auto 56px; }
@@ -686,6 +693,15 @@
     const singlesPinnedOrder = ['On Watch', 'Meanwhile', 'Under Review', 'Projection', 'Medusa', 'Not Certain', 'Burst', 'Dog Somm', 'Lure (Sirens)', 'Oasis in a Wadi', 'Valley of Whales'];
     const singlesPinned = singlesPinnedOrder.map(t => singlesAll.find(w => w.title === t)).filter(Boolean);
     const singlesRest = singlesAll.filter(w => !singlesPinnedOrder.includes(w.title));
+    const singlesOrdered = [...singlesPinned, ...singlesRest];
+    const singlesDrawings = singlesOrdered.filter(w => w.kind !== 'ceramic');
+    const singlesCeramics = singlesOrdered.filter(w => w.kind === 'ceramic');
+    const jumpTo = (id) => {
+      const el = document.getElementById(id); if (!el) return;
+      const n = document.querySelector('nav.top'), t = document.querySelector('.series-tabs');
+      const off = (n ? n.offsetHeight : 0) + (t ? t.offsetHeight : 0);
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+    };
 
     return (
       <>
@@ -764,10 +780,19 @@
         <div className="singles-head">
           <h3>Singles</h3>
           <p>Work outside the four series.</p>
+          <div className="singles-jump">
+            <button type="button" onClick={() => jumpTo('singles-2d')}>Drawings and Paintings</button>
+            <span>·</span>
+            <button type="button" onClick={() => jumpTo('singles-3d')}>Ceramics</button>
+          </div>
         </div>
+        <div className="singles-sub" id="singles-2d"><h4>Drawings and Paintings</h4></div>
         <div className="draw-grid">
-          {singlesPinned.map((w, i) => <DrawItem key={w.title} work={w} acc={String(i+1).padStart(2,'0')} />)}
-          {singlesRest.map((w, i) => <DrawItem key={w.title} work={w} acc={String(i+1).padStart(2,'0')} />)}
+          {singlesDrawings.map((w, i) => <DrawItem key={w.title} work={w} acc={String(i+1).padStart(2,'0')} />)}
+        </div>
+        <div className="singles-sub" id="singles-3d"><h4>Ceramics</h4></div>
+        <div className="draw-grid">
+          {singlesCeramics.map((w, i) => <DrawItem key={w.title} work={w} acc={String(i+1).padStart(2,'0')} />)}
         </div>
         </>}
         <footer className="colophon">
