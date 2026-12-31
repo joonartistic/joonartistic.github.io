@@ -344,6 +344,10 @@
     frames:[{src:'images/Hurt.jpg'}]},
     { kind:'ceramic', title:'My Harmless Trojan', meta:'Hand-built ceramic, unfired', year:2026,
     frames:[{src:'images/My Harmless Trojan 1.jpg'},{src:'images/My Harmless Trojan 2.jpg'},{src:'images/My Harmless Trojan 3.jpg'},{src:'images/My Harmless Trojan 4.jpg'},{src:'images/My Harmless Trojan 5.jpg'}]},
+    { kind:'ceramic', title:'Medusa', meta:'Hand-built ceramic, underglaze and transparent gloss glaze, 10 × 7 cm, 8 cm high', year:2026,
+    frames:[{src:'images/Medusa.jpg'},{src:'images/Medusa 2.jpg'},{src:'images/Medusa 3.jpg'},{src:'images/Medusa 4.jpg'},{src:'images/Medusa 5.jpg'},{src:'images/Medusa 6.jpg'},{src:'images/Medusa 7.jpg'}]},
+    { kind:'ceramic', title:'Not Certain', meta:'Hand-built ceramic, underglaze and transparent gloss glaze, 7 × 3 cm, 10 cm high', year:2026,
+    frames:[{src:'images/Not Certain.jpg'}]},
   { kind:'drawing', title:'Stained Bedsheet', meta:'Acrylic marker and brush pen on paper, 29.7 × 42.0 cm', year:2026, frames:[{src:'images/Stained Bedsheet 1.jpg'},{src:'images/Stained Bedsheet 2.jpg'},{src:'images/Stained Bedsheet 3.jpg'}]},
   { kind:'drawing', title:'Stained Cox', meta:'Acrylic marker and brush pen on paper, 29.7 × 42.0 cm', year:2026, frames:[{src:'images/Stained Cox.jpg'}]},
   { kind:'drawing', title:'Stained Range', meta:'Acrylic marker on paper, 26.0 × 37.5 cm', year:2026, frames:[{src:'images/Stained Range.jpg'}]},
@@ -388,6 +392,8 @@
   { kind:'drawing', title:'Meanwhile', meta:'Acrylic on paper, 29.7 × 42.0 cm', year:2026, frames:[{src:'images/Meanwhile.jpg'}]},
   { kind:'drawing', title:'Under Review', meta:'Pen and acrylic marker on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Under Review.jpg'}]},
   { kind:'drawing', title:'Rush Hour', meta:'Acrylic marker on paper, 9.5 × 13.0 cm', year:2026, frames:[{src:'images/Rush hour.jpg'}]},
+  { kind:'drawing', title:'Projection', meta:'Acrylic paint on paper, over a pen underdrawing, 14.8 × 21.0 cm', year:2026, frames:[{src:'images/Projection.jpg'}]},
+  { kind:'drawing', title:'Burst', meta:'Acrylic paint and brush pen on paper, 21.0 × 29.7 cm', year:2026, frames:[{src:'images/Burst.jpg'},{src:'images/Burst 2.jpg'}]},
   ];
 
   const LARGE_DRAWINGS = [
@@ -677,7 +683,7 @@
     const singleCeramics = ceramics.filter(w => !randonneeAll.has(w.title));
     const singleDrawings = drawings.filter(w => !stainedAll.has(w.title));
     const singlesAll = [...singleCeramics, ...singleDrawings];
-    const singlesPinnedOrder = ['On Watch', 'Meanwhile', 'Under Review', 'Dog Somm', 'Lure (Sirens)', 'Oasis in a Wadi', 'Valley of Whales'];
+    const singlesPinnedOrder = ['On Watch', 'Meanwhile', 'Under Review', 'Projection', 'Medusa', 'Not Certain', 'Burst', 'Dog Somm', 'Lure (Sirens)', 'Oasis in a Wadi', 'Valley of Whales'];
     const singlesPinned = singlesPinnedOrder.map(t => singlesAll.find(w => w.title === t)).filter(Boolean);
     const singlesRest = singlesAll.filter(w => !singlesPinnedOrder.includes(w.title));
 
